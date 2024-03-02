@@ -1,0 +1,161 @@
+
+## Welcome to the tailwind-quickstart wiki!
+This guide will walk you through setting up Webpack with Tailwind CSS for your project.
+
+### 1. Create your package.json
+
+```bash
+npm init -y
+```
+
+### 2. Create your src folder
+
+Create a folder called `src` and add an empty `index.js` file. This is where your compiled code will go.
+
+### 3. Install Tailwind
+
+```bash
+npm i -D tailwindcss
+```
+
+### 4. Install Webpack & Loaders
+
+```bash
+npm i -D webpack webpack-cli webpack-dev-server style-loader css-loader postcss postcss-loader postcss-preset-env
+```
+
+### 5. Create webpack.config.js
+
+In the root directory, create `webpack.config.js` and add the following configuration:
+
+```javascript
+const path = require('path');
+
+module.exports = {
+  mode: 'development',
+  entry: './src/index.js',
+  output: {
+    path: path.resolve(__dirname, 'dist'),
+    filename: 'bundle.js',
+  },
+  devServer: {
+    static: {
+      directory: path.resolve(__dirname, 'dist'),
+    },
+    port: 3000,
+    open: true,
+    hot: true,
+    compress: true,
+    historyApiFallback: true,
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        include: path.resolve(__dirname, 'src'),
+        use: ['style-loader', 'css-loader', 'postcss-loader'],
+      },
+    ],
+  },
+};
+```
+
+### 6. Add Tailwind Directives
+
+Create a `style.css` in your `src` folder and add the following lines:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+### 7. Tailwind Config File
+
+Generate `tailwind.config.js` file and add the following configuration:
+
+```javascript
+module.exports = {
+  content: ['./dist/*.html'],
+  theme: {
+    extend: {},
+  },
+  variants: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+### 8. PostCSS Config File
+
+Create a `postcss.config.js` in the root directory and add the following:
+
+```javascript
+const tailwindcss = require('tailwindcss');
+module.exports = {
+  plugins: [
+    'postcss-preset-env',
+    tailwindcss
+  ],
+};
+```
+
+### 9. Update src/index.js
+
+Add the following line to your `src/index.js` file:
+
+```javascript
+import './style.css';
+```
+
+### 10. Create dist/index.html
+
+Create a `dist/index.html` file and add the following content:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webpack App</title>
+  </head>
+  <body>
+    <h1 class="text-4xl text-blue-700">My Webpack + Tailwind App</h1>
+    <script src="bundle.js"></script>
+  </body>
+</html>
+```
+
+### 11. Add scripts to package.json
+
+Update your `package.json` file with the following scripts:
+
+```json
+"scripts": {
+    "dev": "webpack serve",
+    "build": "webpack"
+}
+```
+
+### Running Your App
+
+To build once and create your `dist/bundle.js` file, run:
+
+```bash
+npm run build
+```
+
+To run your webpack server:
+
+```bash
+npm run dev
+```
+
+You now have Webpack setup along with Tailwind CSS for your project.
+
+---
+
+**Note:** If you encounter any issues or have questions, feel free to refer to the comments or reach out for assistance.
