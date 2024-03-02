@@ -136,8 +136,9 @@ Update your `package.json` file with the following scripts:
 ```json
 "scripts": {
     "dev": "webpack serve",
-    "build": "webpack"
-}
+    "build": "webpack",
+    "test": "echo \"Error: no test specified\" && exit 1"
+},
 ```
 
 ### 12. Create .gitignore file:
