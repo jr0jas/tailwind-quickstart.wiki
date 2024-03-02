@@ -140,6 +140,20 @@ Update your `package.json` file with the following scripts:
 }
 ```
 
+### 12. Create .gitignore file:
+
+```
+# Ignore the node_modules folder
+node_modules/
+
+# Ignore the package-lock.json file
+package-lock.json
+
+# Ignore all files within the dist folder except index.html
+dist/*
+!dist/index.html
+```
+
 ### Running Your App
 
 To build once and create your `dist/bundle.js` file, run:
