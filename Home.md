@@ -62,7 +62,7 @@ module.exports = {
 
 ### 6. Add Tailwind Directives
 
-Create a `style.css` in your `src` folder and add the following lines:
+Create a `styles.css` in your `src` folder and add the following lines:
 
 ```css
 @tailwind base;
@@ -106,7 +106,7 @@ module.exports = {
 Add the following line to your `src/index.js` file:
 
 ```javascript
-import './style.css';
+import './styles.css';
 ```
 
 ### 10. Create dist/index.html
