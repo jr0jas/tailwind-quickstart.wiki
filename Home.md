@@ -155,7 +155,7 @@ dist/*
 !dist/index.html
 ```
 
-**Additional Note for Dynamically Adding Styles:**
+###Additional Note for Dynamically Adding Styles:**
 
 If you encounter issues with dynamically adding styles, you can adjust the Tailwind CSS configuration to include JavaScript files alongside HTML files for dynamic styling. Update the `tailwind.config.js` file as follows:
 
