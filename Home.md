@@ -155,6 +155,27 @@ dist/*
 !dist/index.html
 ```
 
+**Additional Note for Dynamically Adding Styles:**
+
+If you encounter issues with dynamically adding styles, you can adjust the Tailwind CSS configuration to include JavaScript files alongside HTML files for dynamic styling. Update the `tailwind.config.js` file as follows:
+
+```javascript
+module.exports = {
+  content: ['./dist/*.{html,js}'],
+  theme: {
+    extend: {},
+  },
+  variants: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+With this configuration (`content: ['./dist/*.{html,js}']`), Tailwind will watch both HTML and JavaScript files in the `dist` directory for changes and apply styles accordingly. 
+
+However, ensure that when you initially compile your source code, the `bundle.js` file exists, as Tailwind won't be able to apply styles if it's absent during the first compilation. If you compile twice, the `bundle.js` file will be present, allowing Tailwind to apply styles successfully.
+
 ### Running Your App
 
 To build once and create your `dist/bundle.js` file, run:
