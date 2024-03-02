@@ -120,10 +120,10 @@ Create a `dist/index.html` file and add the following content:
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Webpack App</title>
+    <title>:: Tailwind Quickstart ::</title>
   </head>
   <body>
-    <h1 class="text-4xl text-blue-700">My Webpack + Tailwind App</h1>
+    <h1 class="text-4">Tailwind Quickstart</h1>
     <script src="bundle.js"></script>
   </body>
 </html>
