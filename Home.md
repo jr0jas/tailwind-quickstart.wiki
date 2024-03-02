@@ -71,8 +71,11 @@ Create a `styles.css` in your `src` folder and add the following lines:
 ```
 
 ### 7. Tailwind Config File
-
-Generate `tailwind.config.js` file and add the following configuration:
+run the following command to generate your tailwind.config.js file 
+```bash
+npx tailwindcss init
+```
+and add the following configuration:
 
 ```javascript
 module.exports = {
