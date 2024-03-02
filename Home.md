@@ -266,7 +266,7 @@ With this configuration (`content: ['./dist/*.{html,js}']`), Tailwind will watch
 
 However, ensure that when you initially compile your source code, the `bundle.js` file exists, as Tailwind won't be able to apply styles if it's absent during the first compilation. If you compile twice, the `bundle.js` file will be present, allowing Tailwind to apply styles successfully.
 
-###You now have Webpack setup along with Tailwind CSS for your project.
+### You now have Webpack setup along with Tailwind CSS for your project.
 
 ---
 
